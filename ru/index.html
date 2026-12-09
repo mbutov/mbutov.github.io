@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        // английский выбран на сайте явно - английская страница
+        (function () {
+            try {
+                if (localStorage.getItem("lang") === "en") {
+                    location.replace("../");
+                }
+            } catch (e) {
+            }
+        })();
+    </script>
+    <title>Максим Бутов - архитектор ПО</title>
+    <meta name="description" content="Максим Бутов, архитектор ПО и ведущий разработчик: Java, open source, Linux. Проекты: Бормотограф (распознавание и синтез русской речи для агентов), Sugar Cubes Cloner (глубокое копирование объектов Java), плагины asdf, menu-typo.">
+    <link rel="canonical" href="https://mbutov.github.io/ru/">
+    <link rel="alternate" hreflang="en" href="https://mbutov.github.io/">
+    <link rel="alternate" hreflang="ru" href="https://mbutov.github.io/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://mbutov.github.io/">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:title" content="Максим Бутов - архитектор ПО">
+    <meta property="og:description" content="Архитектор ПО и ведущий разработчик: Java, open source, Linux. Резюме и проекты с открытым кодом.">
+    <meta property="og:url" content="https://mbutov.github.io/ru/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Максим Бутов",
+        "alternateName": "Maxim Butov",
+        "jobTitle": "Архитектор ПО",
+        "url": "https://mbutov.github.io/ru/",
+        "sameAs": ["https://github.com/mbutov"]
+    }
+    </script>
+</head>
+<body>
+<main>
+    <a class="lang" href="../" hreflang="en" lang="en"
+       onclick="try { localStorage.setItem('lang', 'en') } catch (e) {}">English</a>
+    <header>
+        <img src="../photo.png" alt="Максим Бутов">
+        <div>
+            <h1>Максим Бутов</h1>
+            <p class="role">Архитектор ПО и ведущий разработчик</p>
+            <p class="links">
+                <a href="../cv/">Резюме</a>
+                <a href="https://github.com/mbutov">GitHub</a>
+                <a href="mailto:mbutov@gmail.com">mbutov@gmail.com</a>
+            </p>
+        </div>
+    </header>
+
+    <h2>Обо мне</h2>
+    <p>
+        Больше 20 лет разрабатываю программы на Java, open source и Linux:
+        архитектура корпоративных систем, производительность, безопасность и базы данных.
+        Руковожу командами разработки и по-прежнему каждый день пишу код.
+        В свободное время делаю небольшие инструменты с открытым кодом, которыми пользуюсь сам.
+    </p>
+
+    <h2>Проекты</h2>
+    <ul class="projects">
+        <li>
+            <h3><a href="../bormotograf/">Бормотограф</a></h3>
+            <p>
+                Распознавание и синтез русской речи на своём компьютере, без облака и GPU:
+                голосовой разговор с агентом, расшифровка звонка в реальном времени,
+                запись и расшифровка встреч с разметкой по говорящим.
+            </p>
+            <p class="more">
+                <a href="../bormotograf/">Документация</a>
+                <a href="https://github.com/mbutov/bormotograf">GitHub</a>
+            </p>
+        </li>
+        <li>
+            <h3><a href="https://sugar-cubes.github.io/sugar-cubes-cloner/">Sugar Cubes Cloner</a></h3>
+            <p>
+                Глубокое копирование графов объектов Java: общие ссылки и циклы,
+                records, коллекции JDK, ваши классы - без единой строки кода в них.
+                Быстро, потокобезопасно, Java с 8 по 28.
+            </p>
+            <p class="more">
+                <a href="https://sugar-cubes.github.io/sugar-cubes-cloner/">Документация (англ.)</a>
+                <a href="https://github.com/sugar-cubes/sugar-cubes-cloner">GitHub</a>
+            </p>
+        </li>
+        <li>
+            <h3><a href="https://github.com/mbutov/menu-typo">menu-typo</a></h3>
+            <p>
+                Поиск с опечатками для dmenu и rofi: пока вы печатаете, меню показывает
+                и пункты, которые совпадают с вводом с точностью до одной-двух опечаток.
+            </p>
+        </li>
+        <li>
+            <h3>Плагины asdf</h3>
+            <p>
+                Плагины для менеджера версий asdf:
+                <a href="https://github.com/asdf-community/asdf-jetbrains">asdf-jetbrains</a>
+                для IDE JetBrains и
+                <a href="https://github.com/mbutov/asdf-tomcat">asdf-tomcat</a>
+                для Apache Tomcat.
+            </p>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

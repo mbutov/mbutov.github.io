@@ -1,9 +1,122 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Maxim Butov</title>
-    <meta http-equiv="refresh" content="0; URL=cv/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        // Russian browser language or the saved choice - the Russian page
+        (function () {
+            try {
+                var lang = localStorage.getItem("lang");
+                var langs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; !lang && i < langs.length; i++) {
+                    var l = langs[i].toLowerCase();
+                    if (l.indexOf("ru") === 0 || l.indexOf("en") === 0) {
+                        lang = l.substring(0, 2);
+                    }
+                }
+                if (lang === "ru") {
+                    location.replace("ru/");
+                }
+            } catch (e) {
+            }
+        })();
+    </script>
+    <title>Maxim Butov - software architect</title>
+    <meta name="description" content="Maxim Butov, software architect and lead developer: Java, open source, Linux. Projects: Bormotograf (local Russian speech for AI agents), Sugar Cubes Cloner (deep cloning for Java), asdf plugins, menu-typo.">
+    <link rel="canonical" href="https://mbutov.github.io/">
+    <link rel="alternate" hreflang="en" href="https://mbutov.github.io/">
+    <link rel="alternate" hreflang="ru" href="https://mbutov.github.io/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://mbutov.github.io/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:title" content="Maxim Butov - software architect">
+    <meta property="og:description" content="Software architect and lead developer: Java, open source, Linux. CV and open source projects.">
+    <meta property="og:url" content="https://mbutov.github.io/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Maxim Butov",
+        "jobTitle": "Software Architect",
+        "url": "https://mbutov.github.io/",
+        "sameAs": ["https://github.com/mbutov"]
+    }
+    </script>
 </head>
 <body>
-    <a href="cv">CV Maxim Butov</a>
+<main>
+    <a class="lang" href="ru/" hreflang="ru" lang="ru"
+       onclick="try { localStorage.setItem('lang', 'ru') } catch (e) {}">Русский</a>
+    <header>
+        <img src="photo.png" alt="Maxim Butov">
+        <div>
+            <h1>Maxim Butov</h1>
+            <p class="role">Software architect and lead developer</p>
+            <p class="links">
+                <a href="cv/">CV</a>
+                <a href="https://github.com/mbutov">GitHub</a>
+                <a href="mailto:mbutov@gmail.com">mbutov@gmail.com</a>
+            </p>
+        </div>
+    </header>
+
+    <h2>About</h2>
+    <p>
+        Over 20 years of building software on Java, open source and Linux:
+        enterprise architecture, performance optimization, security and databases.
+        I lead development teams and still write code every day.
+        In my spare time I make small open source tools that I use myself.
+    </p>
+
+    <h2>Projects</h2>
+    <ul class="projects">
+        <li>
+            <h3><a href="bormotograf/">Bormotograf</a></h3>
+            <p>
+                Offline Russian speech recognition and synthesis for AI agents and people:
+                voice chat with an agent, live call transcription, recording and
+                transcribing meetings with speaker labels. Runs on your own computer,
+                no cloud and no GPU.
+            </p>
+            <p class="more">
+                <a href="bormotograf/">Documentation</a>
+                <a href="https://github.com/mbutov/bormotograf">GitHub</a>
+            </p>
+        </li>
+        <li>
+            <h3><a href="https://sugar-cubes.github.io/sugar-cubes-cloner/">Sugar Cubes Cloner</a></h3>
+            <p>
+                Deep cloning of Java object graphs: shared references and cycles,
+                records, JDK collections, your classes without any code in them.
+                Fast, thread safe, Java 8 to 28.
+            </p>
+            <p class="more">
+                <a href="https://sugar-cubes.github.io/sugar-cubes-cloner/">Documentation</a>
+                <a href="https://github.com/sugar-cubes/sugar-cubes-cloner">GitHub</a>
+            </p>
+        </li>
+        <li>
+            <h3><a href="https://github.com/mbutov/menu-typo">menu-typo</a></h3>
+            <p>
+                Typo-tolerant matching for dmenu and rofi: while you type, the menu
+                also lists the entries that match your input with a typo or two.
+            </p>
+        </li>
+        <li>
+            <h3>asdf plugins</h3>
+            <p>
+                Plugins for the asdf version manager:
+                <a href="https://github.com/asdf-community/asdf-jetbrains">asdf-jetbrains</a>
+                for JetBrains IDEs and
+                <a href="https://github.com/mbutov/asdf-tomcat">asdf-tomcat</a>
+                for Apache Tomcat.
+            </p>
+        </li>
+    </ul>
+</main>
 </body>
 </html>

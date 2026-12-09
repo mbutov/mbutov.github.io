@@ -1,0 +1,27 @@
+# Maxim Butov
+
+> Personal site of Maxim Butov (Максим Бутов), software architect and lead
+> developer: over 20 years with Java, open source and Linux - enterprise
+> architecture, performance optimization, security, databases.
+> The site has the CV and the author's open source projects.
+
+The site is in English (https://mbutov.github.io/) and Russian
+(https://mbutov.github.io/ru/).
+
+## CV
+
+- [CV in English](https://mbutov.github.io/cv/cv_maxim_butov_en.html): also as [PDF](https://mbutov.github.io/cv/cv_maxim_butov_en.pdf)
+- [CV in Russian](https://mbutov.github.io/cv/cv_maxim_butov_ru.html): also as [PDF](https://mbutov.github.io/cv/cv_maxim_butov_ru.pdf)
+
+## Projects
+
+- [Bormotograf (bormo)](https://mbutov.github.io/bormotograf/llms.txt): offline Russian speech recognition and synthesis for AI agents and people - voice chat with an agent, live call transcription, recording and transcribing meetings with speaker labels; Linux, macOS, Windows, no cloud and no GPU. Documentation in Russian.
+- [Sugar Cubes Cloner](https://sugar-cubes.github.io/sugar-cubes-cloner/llms.txt): deep cloning of Java object graphs - shared references and cycles, records, JDK collections, user classes without any code in them; fast, thread safe, Java 8 to 28.
+- [menu-typo](https://github.com/mbutov/menu-typo): typo-tolerant matching for dmenu and rofi (i3, sway).
+- [asdf-jetbrains](https://github.com/asdf-community/asdf-jetbrains): JetBrains IDEs for the asdf version manager.
+- [asdf-tomcat](https://github.com/mbutov/asdf-tomcat): Apache Tomcat plugin for the asdf version manager.
+
+## Contacts
+
+- [GitHub](https://github.com/mbutov)
+- Email: mbutov@gmail.com
