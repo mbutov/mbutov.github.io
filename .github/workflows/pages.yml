@@ -1,0 +1,61 @@
+# Сайт целиком: статические файлы этого репозитория и резюме из приватного
+# репозитория mbutov/cv, собранное здесь же, в /cv/.
+# Сборку запускает и workflow репозитория cv после правки резюме.
+name: Publish to GitHub Pages
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v7
+        with:
+          path: site
+      - name: Checkout CV
+        uses: actions/checkout@v7
+        with:
+          repository: mbutov/cv
+          # read-only deploy key репозитория cv
+          ssh-key: ${{ secrets.CV_DEPLOY_KEY }}
+          path: cv
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: 25
+          distribution: 'temurin'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+      - name: Build CV
+        working-directory: cv
+        run: ./gradlew clean build
+      - name: Assemble site
+        # SECURITY.md - политика для GitHub, на сайте не нужна
+        run: |
+          rsync -a --exclude=.git --exclude=.github --exclude=.idea \
+            --exclude=.gitignore --exclude=_config.yml --exclude=SECURITY.md \
+            site/ _site/
+          rsync -a cv/build/site/ _site/cv/
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
