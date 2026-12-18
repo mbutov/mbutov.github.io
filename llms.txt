@@ -1,8 +1,9 @@
 # Maxim Butov
 
 > Personal site of Maxim Butov (Максим Бутов), software architect and lead
-> developer: over 20 years with Java, open source and Linux - enterprise
-> architecture, performance optimization, security, databases.
+> developer from Minsk, Belarus: over 20 years with Java, open source and
+> Linux - enterprise architecture, performance optimization, security,
+> databases.
 > The site has the CV and the author's open source projects.
 
 The site is in English (https://mbutov.github.io/) and Russian
