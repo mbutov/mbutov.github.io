@@ -1,6 +1,8 @@
 # Сайт целиком: статические файлы этого репозитория и резюме из приватного
 # репозитория mbutov/cv, собранное здесь же, в /cv/.
 # Сборку запускает и workflow репозитория cv после правки резюме.
+# После публикации изменившиеся страницы (lastmod в sitemap.xml) уходят в IndexNow
+# (Bing, Яндекс и другие); ключ - файл INDEXNOW_KEY.txt в корне сайта.
 name: Publish to GitHub Pages
 on:
   push:
@@ -13,14 +15,20 @@ permissions:
   contents: read
   pages: write
   id-token: write
+env:
+  INDEXNOW_KEY: 112c9c2820a3426d0aede793d5b5d350
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.sitemap.outputs.changed }}
     steps:
+      # полная история - для дат изменения страниц
       - name: Checkout site
         uses: actions/checkout@v7
         with:
           path: site
+          fetch-depth: 0
       - name: Checkout CV
         uses: actions/checkout@v7
         with:
@@ -28,16 +36,14 @@ jobs:
           # read-only deploy key репозитория cv
           ssh-key: ${{ secrets.CV_DEPLOY_KEY }}
           path: cv
-      - name: Set up JDK
-        uses: actions/setup-java@v6
+          fetch-depth: 0
+      # Chrome для PDF уже есть в образе ubuntu-latest
+      - name: Set up pandoc
+        uses: pandoc/actions/setup@v1
         with:
-          java-version: 25
-          distribution: 'temurin'
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v5
+          version: '3.14'
       - name: Build CV
-        working-directory: cv
-        run: ./gradlew clean build
+        run: cv/build.sh
       - name: Assemble site
         # SECURITY.md - политика для GitHub, на сайте не нужна
         run: |
@@ -45,6 +51,9 @@ jobs:
             --exclude=.gitignore --exclude=SECURITY.md \
             site/ _site/
           rsync -a cv/build/site/ _site/cv/
+      - name: Sitemap lastmod
+        id: sitemap
+        run: echo "changed=$(python3 site/.github/sitemap.py site cv _site)" >> "$GITHUB_OUTPUT"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -61,3 +70,18 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Notify search engines (IndexNow)
+        if: needs.build.outputs.changed != '[]'
+        # уведомление не должно ронять публикацию
+        continue-on-error: true
+        env:
+          URLS: ${{ needs.build.outputs.changed }}
+        run: |
+          jq -n --argjson urls "$URLS" --arg key "$INDEXNOW_KEY" '{
+              host: "mbutov.github.io",
+              key: $key,
+              keyLocation: ("https://mbutov.github.io/" + $key + ".txt"),
+              urlList: $urls
+          }' | curl -sS --fail-with-body -H 'Content-Type: application/json; charset=utf-8' \
+              --data-binary @- https://api.indexnow.org/indexnow
+          echo "IndexNow: $URLS"

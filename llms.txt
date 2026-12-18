@@ -11,8 +11,8 @@ The site is in English (https://mbutov.github.io/) and Russian
 
 ## CV
 
-- [CV in English](https://mbutov.github.io/cv/cv_maxim_butov_en.html): also as [PDF](https://mbutov.github.io/cv/cv_maxim_butov_en.pdf)
-- [CV in Russian](https://mbutov.github.io/cv/cv_maxim_butov_ru.html): also as [PDF](https://mbutov.github.io/cv/cv_maxim_butov_ru.pdf)
+- [CV in English](https://mbutov.github.io/cv/cv_maxim_butov_en.md): Markdown, also as [HTML](https://mbutov.github.io/cv/cv_maxim_butov_en.html) and [PDF](https://mbutov.github.io/cv/cv_maxim_butov_en.pdf)
+- [CV in Russian](https://mbutov.github.io/cv/cv_maxim_butov_ru.md): Markdown, also as [HTML](https://mbutov.github.io/cv/cv_maxim_butov_ru.html) and [PDF](https://mbutov.github.io/cv/cv_maxim_butov_ru.pdf)
 
 ## Projects
 
