@@ -42,13 +42,15 @@ jobs:
         # SECURITY.md - политика для GitHub, на сайте не нужна
         run: |
           rsync -a --exclude=.git --exclude=.github --exclude=.idea \
-            --exclude=.gitignore --exclude=_config.yml --exclude=SECURITY.md \
+            --exclude=.gitignore --exclude=SECURITY.md \
             site/ _site/
           rsync -a cv/build/site/ _site/cv/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # .well-known/security.txt
+          include-hidden-files: true
   deploy:
     needs: build
     runs-on: ubuntu-latest

@@ -1,4 +1,0 @@
-include:
-  - .well-known
-exclude:
-  - SECURITY.md
