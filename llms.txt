@@ -16,7 +16,7 @@ The site is in English (https://mbutov.github.io/) and Russian
 ## Projects
 
 - [Bormotograf (bormo)](https://mbutov.github.io/bormotograf/llms.txt): offline Russian speech recognition and synthesis for AI agents and people - voice chat with an agent, live call transcription, recording and transcribing meetings with speaker labels; Linux, macOS, Windows, no cloud and no GPU. Documentation in Russian.
-- [Sugar Cubes Cloner](https://sugar-cubes.github.io/sugar-cubes-cloner/llms.txt): deep cloning of Java object graphs - shared references and cycles, records, JDK collections, user classes without any code in them; fast, thread safe, Java 8 to 28.
+- [sugar-cubes-cloner](https://sugar-cubes.github.io/sugar-cubes-cloner/llms.txt): deep cloning of Java object graphs - shared references and cycles, records, JDK collections, user classes without any code in them; fast, thread safe, Java 8 to 28.
 - [menu-typo](https://github.com/mbutov/menu-typo): typo-tolerant matching for dmenu and rofi (i3, sway).
 - [asdf-jetbrains](https://github.com/asdf-community/asdf-jetbrains): JetBrains IDEs for the asdf version manager.
 - [asdf-tomcat](https://github.com/mbutov/asdf-tomcat): Apache Tomcat plugin for the asdf version manager.
