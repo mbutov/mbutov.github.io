@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Разработка с ИИ-агентами - Максим Бутов</title>
+    <meta name="description" content="Как Максим Бутов разрабатывает с ИИ-агентами: код пишут преимущественно Claude Code с моделью Opus, автор ставит задачи, задаёт проверки и принимает результат. Проекты, сделанные так, и цифры.">
+    <link rel="canonical" href="https://mbutov.github.io/ru/agents/">
+    <link rel="alternate" hreflang="en" href="https://mbutov.github.io/agents/">
+    <link rel="alternate" hreflang="ru" href="https://mbutov.github.io/ru/agents/">
+    <link rel="alternate" hreflang="x-default" href="https://mbutov.github.io/agents/">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="stylesheet" href="../../style.css">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:title" content="Разработка с ИИ-агентами - Максим Бутов">
+    <meta property="og:description" content="Код пишут агенты, автор ставит задачи, задаёт проверки и принимает результат.">
+    <meta property="og:url" content="https://mbutov.github.io/ru/agents/">
+</head>
+<body>
+<main>
+    <a class="lang" href="../../agents/" hreflang="en" lang="en"
+       onclick="try { localStorage.setItem('lang', 'en') } catch (e) {}">English</a>
+    <p class="role"><a href="../">Максим Бутов</a></p>
+    <h1>Разработка с ИИ-агентами</h1>
+
+    <p>
+        С апреля 2026 года большую часть кода в моих проектах пишут агенты:
+        преимущественно Claude Code с моделью Opus, иногда Cursor и OpenCode.
+        Я ставлю задачу, готовлю контекст, задаю проверки и принимаю результат.
+        За код в репозиториях отвечаю я так же, как если бы писал его сам:
+        ошибки и вопросы - ко мне.
+    </p>
+
+    <h2>Кто что делает</h2>
+    <ul>
+        <li>
+            Агент читает код и документацию, пишет код, тесты и документацию,
+            запускает сборку и проверки.
+        </li>
+        <li>
+            Я решаю, что и зачем делать, выбираю архитектуру и библиотеки, пишу
+            правила и скиллы для агентов, смотрю результат и решаю, войдёт ли он.
+        </li>
+    </ul>
+
+    <h2>Проверки</h2>
+    <p>
+        Скорость агентов держится на проверках, которые нельзя обойти: изменение
+        входит, только когда прошли тесты, линтеры и CI на всех платформах проекта.
+        В рабочих проектах к этому добавляются правила слоёв ArchUnit, Error Prone с
+        NullAway, воспроизведение сохранённых историй Temporal в сборке, проверка
+        совместимости контрактов и сквозные тесты.
+    </p>
+
+    <h2>Окружение</h2>
+    <p>
+        Правила и скиллы общие для Claude Code, Cursor и OpenCode и раскатываются
+        Ansible на все мои машины. Обычно параллельно идут 2-4 сессии агентов;
+        тяжёлые сборки, тесты и локальные модели они запускают через очередь задач
+        на отдельном сервере.
+    </p>
+
+    <h2>Проекты, сделанные так (на 12.2026)</h2>
+    <ul>
+        <li>
+            <a href="../../bormotograf/">Бормотограф</a> - 295 коммитов и 18 выпусков
+            за три недели, больше 400 тестов, CI на Linux, macOS и Windows.
+        </li>
+        <li>
+            <a href="../../viberdb/ru/">viberdb</a> - 51 коммит и три выпуска, 55 тестов,
+            CI на Linux, macOS и Windows.
+        </li>
+        <li>
+            <a href="https://sugar-cubes.github.io/sugar-cubes-cloner/">sugar-cubes-cloner</a> -
+            версия 2 за пять недель, 364 коммита. Версия 1 написана вручную в
+            2022-2023 годах: по истории коммитов видна разница в темпе.
+        </li>
+    </ul>
+
+    <h2>В цифрах</h2>
+    <p>
+        С 04.2026 - около 157 тыс. обращений к моделям и 170 тыс. вызовов
+        инструментов. В Claude Code за 10.2026 - 12.2026: 78 дней подряд, 20 проектов,
+        около 1200 коммитов, сделанных агентами.
+    </p>
+</main>
+</body>
+</html>

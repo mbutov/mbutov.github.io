@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Building with coding agents - Maxim Butov</title>
+    <meta name="description" content="How Maxim Butov builds software with coding agents: the code is written mostly by Claude Code with Claude Opus, while he sets the tasks, defines the checks, and reviews the result. Projects built this way, with numbers.">
+    <link rel="canonical" href="https://mbutov.github.io/agents/">
+    <link rel="alternate" hreflang="en" href="https://mbutov.github.io/agents/">
+    <link rel="alternate" hreflang="ru" href="https://mbutov.github.io/ru/agents/">
+    <link rel="alternate" hreflang="x-default" href="https://mbutov.github.io/agents/">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:title" content="Building with coding agents - Maxim Butov">
+    <meta property="og:description" content="Agents write the code; I set the tasks, define the checks, and review the result.">
+    <meta property="og:url" content="https://mbutov.github.io/agents/">
+</head>
+<body>
+<main>
+    <a class="lang" href="../ru/agents/" hreflang="ru" lang="ru"
+       onclick="try { localStorage.setItem('lang', 'ru') } catch (e) {}">Русский</a>
+    <p class="role"><a href="../">Maxim Butov</a></p>
+    <h1>Building with coding agents</h1>
+
+    <p>
+        Since April 2026 most of the code in my projects is written by coding agents:
+        mostly Claude Code with Claude Opus, sometimes Cursor and OpenCode.
+        I set the task, prepare the context, define the checks, and review the result.
+        I am responsible for the code in the repositories just as if I had written it myself:
+        bugs and questions come to me.
+    </p>
+
+    <h2>Who does what</h2>
+    <ul>
+        <li>
+            The agent reads the code and the documentation, writes code, tests, and documentation,
+            and runs the build and the checks.
+        </li>
+        <li>
+            I decide what to build and why, choose the architecture and the libraries, write
+            the rules and skills for the agents, review the result, and decide whether it goes in.
+        </li>
+    </ul>
+
+    <h2>Checks</h2>
+    <p>
+        The speed of agents rests on checks they cannot get around: a change goes in
+        only when the tests, the linters, and CI on every platform of the project pass.
+        Work projects add ArchUnit layer rules, Error Prone with NullAway, replay of saved
+        Temporal histories in the build, contract compatibility checks, and end-to-end tests.
+    </p>
+
+    <h2>Environment</h2>
+    <p>
+        The rules and skills are shared by Claude Code, Cursor, and OpenCode and deployed
+        with Ansible to all my machines. Usually 2-4 agent sessions work in parallel;
+        they run heavy builds, tests, and local models through a job queue on a separate server.
+    </p>
+
+    <h2>Projects built this way (as of 12.2026)</h2>
+    <ul>
+        <li>
+            <a href="../bormotograf/">Bormotograf</a> - 295 commits and 18 releases
+            in three weeks, over 400 tests, CI on Linux, macOS, and Windows.
+        </li>
+        <li>
+            <a href="../viberdb/">viberdb</a> - 51 commits and three releases, 55 tests,
+            CI on Linux, macOS, and Windows.
+        </li>
+        <li>
+            <a href="https://sugar-cubes.github.io/sugar-cubes-cloner/">sugar-cubes-cloner</a> -
+            version 2 in five weeks, 364 commits. Version 1 was written by hand
+            in 2022-2023: the commit history shows the difference in pace.
+        </li>
+    </ul>
+
+    <h2>In numbers</h2>
+    <p>
+        Since 04.2026: about 157,000 model calls and 170,000 tool calls.
+        In Claude Code, 10.2026 - 12.2026: 78 days in a row, 20 projects,
+        about 1,200 commits made by agents.
+    </p>
+</main>
+</body>
+</html>

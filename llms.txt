@@ -12,6 +12,12 @@
 The site is in English (https://mbutov.github.io/) and Russian
 (https://mbutov.github.io/ru/).
 
+## Development with coding agents
+
+How the author builds software with coding agents (mostly Claude Code with Claude Opus): who does what, the checks, the environment, and the projects built this way with numbers.
+
+- [Building with coding agents](https://mbutov.github.io/agents/), also [in Russian](https://mbutov.github.io/ru/agents/)
+
 ## CV
 
 The CV covers agentic development with metrics from session logs, open source
