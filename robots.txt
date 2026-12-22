@@ -3,3 +3,5 @@ Allow: /
 
 Sitemap: https://mbutov.github.io/sitemap.xml
 Sitemap: https://mbutov.github.io/bormotograf/sitemap.xml
+Sitemap: https://mbutov.github.io/viberdb/sitemap.xml
+Sitemap: https://mbutov.github.io/viberdb/ru/sitemap.xml
