@@ -56,8 +56,14 @@
     <h2>Environment</h2>
     <p>
         The rules and skills are shared by Claude Code, Cursor, and OpenCode and deployed
-        with Ansible to all my machines. Usually 2-4 agent sessions work in parallel;
-        they run heavy builds, tests, and local models through a job queue on a separate server.
+        with Ansible to all my machines. Usually 2-4 agent sessions work in parallel.
+    </p>
+    <p>
+        Heavy builds and tests do not run on my workstation: the agents submit them
+        to a Slurm job queue on a separate server. Resource-heavy tasks that can take
+        several days, such as batch processing of large text collections, run on local
+        models (Ollama). Claude acts as the orchestrator: it splits the work into jobs,
+        puts them in the queue, and collects the results.
     </p>
 
     <h2>Projects built this way (as of 12.2026)</h2>
