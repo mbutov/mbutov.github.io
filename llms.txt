@@ -2,9 +2,9 @@
 
 > Personal site of Maxim Butov (Максим Бутов), software architect and tech
 > lead from Minsk, Belarus: over 20 years of Java backend development.
-> From 2014 to 2023 he designed internet and mobile banking systems for
-> Rosbank (over 4 million customers), UkrSibbank, Raiffeisen Bank Aval and
-> ManGo (UAE); the latest project is an electronic transport documents
+> From 2014 to 2023 he designed and built internet and mobile banking
+> systems for Rosbank (over 4 million customers), UkrSibbank and Raiffeisen
+> Bank Aval; the latest project is an electronic transport documents
 > system on Temporal and Kafka that handles about 30,000 waybills a day.
 > Since 2026 he develops with coding agents (Claude Code, Cursor, OpenCode)
 > and builds the environment around them: project rules and skills, quality
